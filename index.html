@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Arrow Escape Puzzle</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<!-- CSS -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg"></div>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" class="screen">
+
+    <h1>ARROW<br>ESCAPE</h1>
+
+    <div class="loader">
+        <span></span>
+    </div>
+
+</div>
+
+<!-- MAIN MENU -->
+<div id="menu" class="screen hidden">
+
+    <div class="card">
+
+        <div class="menu-title">
+            Arrow Escape
+        </div>
+
+        <div class="menu-sub">
+            Neon Puzzle Challenge
+        </div>
+
+        <div class="menu-buttons">
+
+            <button class="neo-btn" onclick="startGame()">
+                <i class="fa-solid fa-play"></i>
+                Play
+            </button>
+
+            <button class="neo-btn" onclick="showMultiplayer()">
+                <i class="fa-solid fa-users"></i>
+                Multiplayer
+            </button>
+
+            <button class="neo-btn" onclick="showAchievements()">
+                <i class="fa-solid fa-trophy"></i>
+                Achievements
+            </button>
+
+            <button class="neo-btn" onclick="showSettings()">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game" class="screen hidden">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+
+        <div class="stat">
+            <span>LEVEL</span>
+            <b id="levelTxt">1</b>
+        </div>
+
+        <div class="stat">
+            <span>SCORE</span>
+            <b id="scoreTxt">0</b>
+        </div>
+
+        <div class="stat">
+            <span>MOVES</span>
+            <b id="movesTxt">0</b>
+        </div>
+
+        <div class="stat">
+            <span>COINS</span>
+            <b id="coinsTxt">0</b>
+        </div>
+
+    </div>
+
+    <!-- CANVAS -->
+    <div id="canvasWrap">
+
+        <canvas id="gameCanvas"></canvas>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="bottomBar">
+
+        <button class="circle-btn" onclick="hint()">
+            <i class="fa-solid fa-lightbulb"></i>
+        </button>
+
+        <button class="circle-btn" onclick="restartLevel()">
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+        <button class="circle-btn" onclick="pauseGame()">
+            <i class="fa-solid fa-pause"></i>
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PAUSE MODAL -->
+<div id="pauseModal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <h2>Paused</h2>
+
+        <p>
+            Continue your puzzle adventure.
+        </p>
+
+        <div class="row">
+
+            <button class="neo-btn" onclick="resumeGame()">
+                Resume
+            </button>
+
+            <button class="neo-btn" onclick="restartLevel()">
+                Restart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- WIN MODAL -->
+<div id="winModal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <h2>Level Complete</h2>
+
+        <p id="winStats"></p>
+
+        <div class="row">
+
+            <button class="neo-btn" onclick="nextLevel()">
+                Next Level
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" class="modal hidden">
+
+    <div class="modal-card">
+
+        <h2>Settings</h2>
+
+        <div class="toggle">
+
+            <span>Sound</span>
+
+            <div id="soundToggle" class="switch active"></div>
+
+        </div>
+
+        <div class="toggle">
+
+            <span>Music</span>
+
+            <div id="musicToggle" class="switch active"></div>
+
+        </div>
+
+        <div class="toggle">
+
+            <span>Vibration</span>
+
+            <div id="vibeToggle" class="switch active"></div>
+
+        </div>
+
+        <button class="neo-btn" onclick="closeSettings()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
